@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصحف التجويد الملون - برواية ورش عن نافع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="mushaf-wrapper">
+    <div class="mushaf-page" id="mushafPage">
+      <div class="page-frame">
+        <div id="versesContainer" class="verses-flow"></div>
+        <div class="page-footer">
+          <span id="pageNumberFooter" class="page-num-badge">١</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="floating-controls" aria-label="أدوات التحكم والتنقل">
+    <div class="control-group">
+      <button id="prevPageBtn" title="الصفحة السابقة">▶</button>
+      <div class="page-input-box">
+        <span>ص</span>
+        <input type="number" id="pageInput" min="1" max="604" value="1" />
+        <span>/ 604</span>
+      </div>
+      <button id="nextPageBtn" title="الصفحة التالية">◀</button>
+    </div>
+
+    <div class="control-group">
+      <select id="surahSelect" title="اختر السورة"></select>
+    </div>
+
+    <div class="control-group badal-group" title="مقدار مد البدل في رواية ورش">
+      <span>البدل:</span>
+      <button class="badal-btn" data-val="2">2</button>
+      <button class="badal-btn" data-val="4">4</button>
+      <button class="badal-btn active" data-val="6">6</button>
+    </div>
+
+    <div class="control-group">
+      <button id="toggleLabelsBtn" class="toggle-btn active">التسميات</button>
+      <button id="toggleColorsBtn" class="toggle-btn active">الألوان</button>
+      <button id="legendBtn" class="toggle-btn">دليل الألوان</button>
+    </div>
+  </nav>
+
+  <div id="ruleModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="close-btn">×</button>
+      <h3 id="modalTitle">حكم التجويد</h3>
+      <p id="modalDesc"></p>
+      <div id="modalCount" class="modal-badge"></div>
+    </div>
+  </div>
+
+  <div id="legendModal" class="modal hidden">
+    <div class="modal-card legend-card">
+      <button id="closeLegendBtn" class="close-btn">×</button>
+      <h3>دليل ألوان وأحكام التجويد (رواية ورش عن نافع)</h3>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="swatch red"></span><div><strong>الأحمر:</strong> المدود (مد لازم 6، مد متصل 6، مد منفصل 6، مد عارض للسكون 6)</div></div>
+        <div class="legend-item"><span class="swatch green"></span><div><strong>الأخضر:</strong> الغنة، الإخفاء بغنة (2)، الإدغام بغنة (2)، الإقلاب (2)</div></div>
+        <div class="legend-item"><span class="swatch blue"></span><div><strong>الأزرق:</strong> القلقلة والتسميات العلوية للأحكام وعدد الحركات</div></div>
+        <div class="legend-item"><span class="swatch amber"></span><div><strong>البني / العنبري:</strong> أصول رواية ورش (مد البدل 2/4/6، التقليل، تغليظ اللام، النقل)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
