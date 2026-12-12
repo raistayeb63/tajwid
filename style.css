@@ -114,7 +114,7 @@ body {
 
 .tj-label {
   position: absolute;
-  bottom: 4.5em;
+  bottom: 2.5em;
   left: 50%;
   transform: translateX(-50%);
   font-family: 'Tajawal', sans-serif;
